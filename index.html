@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio 2026 | Alondra Ponce — Diseño Gráfico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de progreso superior -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navegación flotante minimalista (no invade tus diseños) -->
+    <nav class="floating-nav" aria-label="Navegación de secciones">
+        <button class="nav-toggle" id="navToggle" title="Menú de secciones">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#slide-1" class="active" data-title="Portada">01</a></li>
+            <li><a href="#slide-2" data-title="Sobre Mí">02</a></li>
+            <li><a href="#slide-3" data-title="Redes Sociales">03</a></li>
+            <li><a href="#slide-4" data-title="Diseño de Cómic">04</a></li>
+            <li><a href="#slide-5" data-title="Página Web">05</a></li>
+            <li><a href="#slide-6" data-title="Infografía LEGO">06</a></li>
+            <li><a href="#slide-7" data-title="Infografía Sociedad">07</a></li>
+            <li><a href="#slide-8" data-title="Fotografía">08</a></li>
+            <li><a href="#slide-9" data-title="Contacto">09</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenedor principal con efecto Snap Scroll -->
+    <main class="portfolio-container" id="portfolioContainer">
+
+        <!-- LÁMINA 1: PORTADA -->
+        <section class="slide" id="slide-1">
+            <div class="art-frame">
+                <img src="portada.png" alt="Portada Portafolio 2026 Alondra Ponce" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portada.png', 'Portada — Portafolio 2026')" title="Ampliar lámina">🔍</button>
+            </div>
+            <div class="scroll-hint">Desliza o usa las flechas ↓</div>
+        </section>
+
+        <!-- LÁMINA 2: SOBRE MÍ Y CV -->
+        <section class="slide" id="slide-2">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 2.png" alt="Sobre mí, educación, experiencia y habilidades" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 2.png', 'Sobre Mí — Currículum')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 3: POST REDES SOCIALES -->
+        <section class="slide" id="slide-3">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 3.png" alt="Diseño de post para redes sociales" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 3.png', 'Diseño de Post para Redes Sociales')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 4: CÓMIC -->
+        <section class="slide" id="slide-4">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 4.png" alt="Diseño de cómic Aventuras Flotantes" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 4.png', 'Diseño de Cómic — ¡Splash!')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 5: DISEÑO WEB -->
+        <section class="slide" id="slide-5">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 5.png" alt="Diseño de página web Mushu" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 5.png', 'Diseño de Página Web')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 6: INFOGRAFÍA LEGO -->
+        <section class="slide" id="slide-6">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 6.png" alt="Diseño de infografía historia de LEGO" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 6.png', 'Diseño de Infografía — Historia de LEGO')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 7: INFOGRAFÍA CULTURA Y DISEÑO -->
+        <section class="slide" id="slide-7">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 7.png" alt="Infografía Cultura y Diseño para la Sociedad" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 7.png', 'Infografía — Cultura y Diseño')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 8: FOTOGRAFÍA -->
+        <section class="slide" id="slide-8">
+            <div class="art-frame">
+                <img src="portafolio 4 terminado_Mesa de trabajo 8.png" alt="Fotografía y montaje Funko Pop" class="art-image">
+                <button class="zoom-btn" onclick="openLightbox('portafolio 4 terminado_Mesa de trabajo 8.png', 'Fotografía y Montaje')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+        <!-- LÁMINA 9: CONTACTO FINAL (Con enlaces interactivos reales encima de tus botones) -->
+        <section class="slide" id="slide-9">
+            <div class="art-frame">
+                <img src="ultimo.png" alt="Trabajemos Juntos - Contacto Alondra Ponce" class="art-image">
+                
+                <!-- Áreas clicables invisibles posicionadas exactamente sobre tus botones -->
+                <a href="tel:6678406514" class="hotspot hotspot-phone" title="Llamar al 6678406514" aria-label="Teléfono"></a>
+                <a href="https://instagram.com/ponce_a27" target="_blank" rel="noopener" class="hotspot hotspot-ig" title="Ir a Instagram @ponce_a27" aria-label="Instagram"></a>
+                <a href="mailto:alondrapr.dg@gmail.com" class="hotspot hotspot-email" title="Enviar correo a alondrapr.dg@gmail.com" aria-label="Correo electrónico"></a>
+
+                <button class="zoom-btn" onclick="openLightbox('ultimo.png', 'Trabajemos Juntos — Contacto')" title="Ampliar lámina">🔍</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Controles inferiores discretos -->
+    <div class="slide-controls">
+        <button id="prevBtn" title="Anterior (Flecha Arriba)">↑</button>
+        <span id="slideCounter">01 / 09</span>
+        <button id="nextBtn" title="Siguiente (Flecha Abajo)">↓</button>
+    </div>
+
+    <!-- Modal Lightbox para ver láminas en alta resolución -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="close-lightbox" onclick="closeLightbox(event)">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" alt="Vista ampliada">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const container = document.getElementById('portfolioContainer');
+        const slides = document.querySelectorAll('.slide');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        // Actualizar estado activo al hacer scroll
+        const observerOptions = {
+            root: container,
+            threshold: 0.6
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    currentIndex = Array.from(slides).indexOf(entry.target);
+                    
+                    // Actualizar menú lateral
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+
+                    // Actualizar contador y barra de progreso
+                    const num = String(currentIndex + 1).padStart(2, '0');
+                    const total = String(slides.length).padStart(2, '0');
+                    slideCounter.textContent = `${num} / ${total}`;
+                    
+                    const progress = ((currentIndex + 1) / slides.length) * 100;
+                    progressBar.style.width = `${progress}%`;
+
+                    // Animación de entrada de lámina
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Navegación con botones y teclado
+        function goToSlide(index) {
+            if (index >= 0 && index < slides.length) {
+                slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').style.display === 'flex') {
+                if (e.key === 'Escape') closeLightbox();
+                return;
+            }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                goToSlide(currentIndex + 1);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goToSlide(currentIndex - 1);
+            }
+        });
+
+        // Menú móvil
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Lightbox (Lupa)
+        function openLightbox(src, caption) {
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox(e) {
+            if (!e || e.target.id === 'lightbox' || e.target.classList.contains('close-lightbox')) {
+                document.getElementById('lightbox').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

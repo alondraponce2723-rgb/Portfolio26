@@ -1,0 +1,389 @@
+:root {
+    --bg-canvas: #e6ebf2;
+    --primary-blue: #6d8eb5;
+    --deep-blue: #233c67;
+    --wine-accent: #5e1916;
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --shadow-soft: 0 20px 50px rgba(35, 60, 103, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-canvas);
+    background-image: 
+        radial-gradient(at 15% 15%, rgba(168, 194, 224, 0.45) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(109, 142, 181, 0.35) 0px, transparent 50%);
+    color: var(--deep-blue);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Barra de progreso superior */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 11.11%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--wine-accent));
+    z-index: 100;
+    transition: width 0.4s ease;
+}
+
+/* Contenedor principal con Scroll Magnético */
+.portfolio-container {
+    height: 100vh;
+    width: 100vw;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+}
+
+.portfolio-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Cada diapositiva / lámina */
+.slide {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 5rem 2rem 2.5rem;
+    position: relative;
+}
+
+/* Marco que protege y destaca tus imágenes */
+.art-frame {
+    position: relative;
+    max-width: 1320px;
+    max-height: 90vh;
+    aspect-ratio: 1024 / 683;
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    background: #f2f2f2;
+    overflow: hidden;
+    transform: scale(0.95);
+    opacity: 0.4;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.slide.visible .art-frame {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.art-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+}
+
+/* Botón discreto de Lupa en cada lámina */
+.zoom-btn {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.art-frame:hover .zoom-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.zoom-btn:hover {
+    background: var(--deep-blue);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Áreas interactivas invisibles sobre tu lámina de contacto (ultimo.jpg) */
+.hotspot {
+    position: absolute;
+    border-radius: 50px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.hotspot:hover {
+    background-color: rgba(109, 142, 181, 0.18);
+    box-shadow: 0 0 0 3px rgba(109, 142, 181, 0.5);
+}
+
+.hotspot-phone {
+    top: 64.5%;
+    left: 9.5%;
+    width: 33%;
+    height: 11.5%;
+}
+
+.hotspot-ig {
+    top: 64.5%;
+    left: 54%;
+    width: 33.5%;
+    height: 11.5%;
+}
+
+.hotspot-email {
+    top: 82%;
+    left: 27%;
+    width: 48.5%;
+    height: 11%;
+}
+
+/* Navegación flotante derecha */
+.floating-nav {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 12px 8px;
+    border-radius: 30px;
+    box-shadow: 0 8px 24px rgba(35, 60, 103, 0.12);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--deep-blue);
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Tooltip con el nombre de cada sección al pasar el mouse */
+.nav-links a::before {
+    content: attr(data-title);
+    position: absolute;
+    right: 42px;
+    background: var(--deep-blue);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    background: var(--deep-blue);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Controles inferiores */
+.slide-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 24px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(35, 60, 103, 0.1);
+}
+
+.slide-controls button {
+    background: none;
+    border: none;
+    color: var(--deep-blue);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.slide-controls button:hover {
+    background: rgba(109, 142, 181, 0.25);
+}
+
+/* Indicador inicial de scroll */
+.scroll-hint {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass-bg);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--deep-blue);
+    animation: bounce 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+    40% { transform: translate(-50%, -6px); }
+    60% { transform: translate(-50%, -3px); }
+}
+
+/* Lightbox (Vista ampliada) */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(18, 28, 45, 0.92);
+    backdrop-filter: blur(6px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.lightbox-content {
+    max-width: 94vw;
+    max-height: 85vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-caption {
+    color: #fff;
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 32px;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Adaptación para celulares y tablets */
+@media (max-width: 768px) {
+    .slide {
+        padding: 1rem;
+    }
+
+    .art-frame {
+        width: 100%;
+        max-height: 82vh;
+        border-radius: 10px;
+    }
+
+    .zoom-btn {
+        opacity: 1;
+        transform: translateY(0);
+        width: 34px;
+        height: 34px;
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .floating-nav {
+        top: 16px;
+        right: 16px;
+        transform: none;
+        padding: 8px 12px;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        margin-top: 10px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a::before {
+        display: none;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+}
